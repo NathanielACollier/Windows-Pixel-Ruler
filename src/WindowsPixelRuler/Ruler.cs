@@ -40,30 +40,36 @@ namespace WindowsProgramming_Assignment
 
         private const int BorderThickness = 5;
         private const int LineThickness = 3;
+        
+        ContextMenuStrip menu = new ContextMenuStrip();
+        ToolStripMenuItem exitItem = new ToolStripMenuItem("Exit Ruler Application");
 
-        ContextMenu menu = new ContextMenu();
-        MenuItem exitItem = new MenuItem("Exit Ruler Applicaiton");
-
-        public Ruler( int InitialWidth )
+        public Ruler(int InitialWidth)
         {
             this.Width = InitialWidth;
 
             this.MinimumSize = new Size(300, 50);
             this.MaximumSize = new Size(SystemInformation.VirtualScreen.Width, 50);
             this.FormBorderStyle = FormBorderStyle.None;
-            this.TopMost = true; 
+            this.TopMost = true;
+
             this.SizeChanged += delegate
             {
                 //when the ruler is resized, invalidate the form so that it is repainted
                 this.Invalidate();
             };
 
-            menu.MenuItems.Add(exitItem);
+            // Add menu item
+            menu.Items.Add(exitItem);
+
             exitItem.Click += delegate
             {
                 //make the application quit when this item is clicked
                 Application.Exit();
             };
+
+            // Assign the new-style context menu
+            this.ContextMenuStrip = menu;
 
             this.MouseUp += new MouseEventHandler(Ruler_MouseUp);
             this.MouseDown += new MouseEventHandler(Ruler_MouseDown);
